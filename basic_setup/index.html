@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>webas400app/kidakorn — Data + QR</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+
+    <!-- 🔴 PRODUCTION: ถ้าเครือข่าย production ไม่มี internet ออกนอก ให้โหลดไฟล์นี้มาเก็บเองที่
+     js/vendor/qrcode.min.js แล้วเปลี่ยน src ด้านล่างเป็น "js/vendor/qrcode.min.js" แทน -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <h1>Data List</h1>
+        <p class="lead">กด "Load Data" เพื่อดึงข้อมูลจาก IWS แล้วกด "Generate QR" ที่แถวไหนก็ได้เพื่อสร้าง QR code จาก
+            field แรก (identifier)</p>
+
+        <button id="loadBtn">Load Data (จาก IWS จริง)</button>
+        <button id="mockBtn" class="ghost">Load Mock Data (ตัวอย่าง)</button>
+        <div>
+            <span id="statusBadge" class="status pending">ยังไม่โหลด</span>
+        </div>
+        <table id="dataTable"></table>
+
+        <div id="qrModal">
+            <div class="box">
+                <div id="qrcode"></div>
+                <p id="qrLabel"></p>
+                <button onclick="closeQR()">Close</button>
+            </div>
+        </div>
+
+        <a href="../index.html" class="btn" style="background: #eef2ff; color: #2637b3; text-decoration: none; display: inline-block; padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 13.5px;">Back to Home</a>
+
+        <!-- ลำดับการโหลดสำคัญ: config.js -> api.js -> app.js -->
+        <script src="js/config.js?v=1"></script>
+        <script src="js/api.js?v=1"></script>
+        <script src="js/app.js?v=1"></script>
+    </div>
+</body>
+
+</html>
