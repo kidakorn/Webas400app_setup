@@ -1,0 +1,33 @@
+<!--
+  ⚠️ ไฟล์นี้เป็น "ตัวอย่างอ้างอิง" เท่านั้น — ห้ามเอาไปทับ web.config จริงที่แอดมินตั้งไว้
+  ให้เปิด web.config จริง แล้ว "เพิ่ม" ส่วนที่ยังไม่มีเข้าไป (rewrite rule เดิมของแอดมินห้ามลบ)
+
+  สิ่งที่ต้องมี 2 อย่าง:
+  1. <conditions> กันไฟล์ static (.js, .json, .css) โดน rewrite rule ทับ
+  2. <mimeMap> เปิดให้ IIS serve ไฟล์ .json ได้ (ถ้ายังไม่มี — มีอยู่แล้วอย่าเพิ่มซ้ำ จะ error)
+-->
+<configuration>
+  <system.webServer>
+
+    <!-- ส่วนที่ 1: Rewrite rules (ตัวอย่าง — ใช้ rule เดิมของแอดมิน อย่าลบทิ้ง แค่เพิ่ม <conditions>) -->
+    <rewrite>
+      <rules>
+        <rule name="YourExistingRule" stopProcessing="true">
+          <match url="^(.*)$" />
+          <conditions logicalGrouping="MatchAll">
+            <!-- ถ้า path ที่เรียกเป็นไฟล์จริงที่มีอยู่ (เช่น js/config.js) ห้าม rewrite -->
+            <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+          </conditions>
+          <action type="Rewrite" url="{ที่แอดมินตั้งไว้เดิม}" />
+        </rule>
+      </rules>
+    </rewrite>
+
+    <!-- ส่วนที่ 2: เปิด MIME type ให้ .json (ข้ามถ้ามีอยู่แล้ว) -->
+    <staticContent>
+      <mimeMap fileExtension=".json" mimeType="application/json" />
+    </staticContent>
+
+  </system.webServer>
+</configuration>

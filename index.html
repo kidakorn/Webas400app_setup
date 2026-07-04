@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>webas400app/kidakorn — Test Page</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="wrap">
+
+  <h1>webas400app/kidakorn — Test Page</h1>
+  <p class="lead">หน้าทดสอบว่าโครงสร้าง config.js / api.js เชื่อมกับ IWS ได้จริง</p>
+
+  <div class="card">
+    <label for="empid">พารามิเตอร์ทดสอบ (เช่น รหัสอ้างอิง)</label>
+    <input id="empid" placeholder="เช่น 25066" />
+    <button id="testBtn">ทดสอบเรียก IWS (GET_DATA)</button>
+  </div>
+
+  <span id="statusBadge" class="status pending">ยังไม่ทดสอบ</span>
+  <div id="resultArea">
+    <p style="color:#94a3b8;font-size:13.5px;">กดปุ่มด้านบนเพื่อทดสอบ</p>
+  </div>
+
+  <!-- ต้องโหลด config.js ก่อน api.js เสมอ -->
+  <script src="js/config.js?v=1"></script>
+  <script src="js/api.js?v=1"></script>
+  <script>
+    const statusEl = document.getElementById('statusBadge');
+    const resultArea = document.getElementById('resultArea');
+
+    function setStatus(state, text){
+      statusEl.className = 'status ' + state;
+      statusEl.textContent = text;
+    }
+
+    function renderTable(data){
+      const rows = Array.isArray(data) ? data : [data];
+      if(rows.length === 0 || Object.keys(rows[0] || {}).length === 0){
+        resultArea.innerHTML = '<p style="color:#94a3b8;font-size:13.5px;">ไม่พบข้อมูล</p>';
+        return;
+      }
+      const cols = Object.keys(rows[0]);
+      let html = '<table><thead><tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+      rows.forEach(r => { html += '<tr>' + cols.map(c => `<td>${r[c] ?? ''}</td>`).join('') + '</tr>'; });
+      html += '</tbody></table>';
+      resultArea.innerHTML = html;
+    }
+
+    document.getElementById('testBtn').addEventListener('click', async () => {
+      setStatus('pending', 'กำลังเรียก...');
+      resultArea.innerHTML = '<p style="color:#94a3b8;font-size:13.5px;">กำลังโหลด...</p>';
+      try {
+        const data = await IWS_API.getData();
+        setStatus('ok', 'สำเร็จ');
+        renderTable(data);
+      } catch (err) {
+        setStatus('bad', 'ผิดพลาด');
+        resultArea.innerHTML = `<pre>${err.message}\n\nแก้ config.js ให้ endpoint ตรงกับของจริงก่อนใช้งาน</pre>`;
+      }
+    });
+
+    // ตัวอย่างโหลด static JSON — เช็คว่า IIS serve .json ได้แล้ว (ดู web.config Step 6)
+    fetch('data/lookup.json?v=1')
+      .then(r => r.json())
+      .then(d => console.log('[lookup.json] loaded:', d))
+      .catch(e => console.error('[lookup.json] failed — เช็ก mimeMap ใน web.config:', e));
+  </script>
+</div>
+</body>
+</html>

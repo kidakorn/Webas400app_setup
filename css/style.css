@@ -1,0 +1,122 @@
+/* style.css — สไตล์พื้นฐาน โทนสว่าง ใช้ร่วมกับ index.html */
+
+:root{
+  --bg:#ffffff;
+  --panel:#f8fafc;
+  --border:#e2e8f0;
+  --text:#1e293b;
+  --muted:#64748b;
+  --primary:#4f46e5;
+  --primary-hover:#4338ca;
+  --ok:#166534;
+  --ok-bg:#dcfce7;
+  --bad:#991b1b;
+  --bad-bg:#fee2e2;
+  --pending:#92400e;
+  --pending-bg:#fef3c7;
+}
+
+html, body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  margin:0;
+}
+
+.wrap{
+  max-width:720px;
+  margin:0 auto;
+  padding:40px 24px 80px;
+}
+
+h1{
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 8px;
+}
+
+p.lead{
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 24px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:16px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+input{
+  width:100%;
+  padding:9px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13.5px;
+}
+
+button{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  font-weight:600;
+  font-size:13.5px;
+  cursor:pointer;
+  margin-top:12px;
+}
+button:hover{ background:var(--primary-hover); }
+button:disabled{ opacity:.5; cursor:not-allowed; }
+
+.status{
+  display:inline-block;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:4px;
+  margin:10px 0;
+}
+.status.ok{ background:var(--ok-bg); color:var(--ok); }
+.status.bad{ background:var(--bad-bg); color:var(--bad); }
+.status.pending{ background:var(--pending-bg); color:var(--pending); }
+
+pre{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  overflow-x:auto;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  margin-top:8px;
+}
+th, td{
+  padding:8px 10px;
+  border:1px solid var(--border);
+  text-align:left;
+}
+th{
+  background:#eef2ff;
+  color:var(--primary-hover);
+}
+tr:nth-child(even) td{ background:var(--panel); }

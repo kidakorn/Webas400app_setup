@@ -1,0 +1,10 @@
+{
+  "statusOptions": [
+    { "code": "A", "label": "Active" },
+    { "code": "I", "label": "Inactive" }
+  ],
+  "categories": [
+    { "code": "1", "label": "General" },
+    { "code": "2", "label": "Urgent" }
+  ]
+}
